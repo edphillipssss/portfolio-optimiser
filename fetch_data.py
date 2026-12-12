@@ -1,27 +1,22 @@
-import os
-import requests
+import yfinance as yf
 import pandas as pd
-from dotenv import load_dotenv
-load_dotenv()
-api_key = os.getenv("ALPHA_VANTAGE_KEY")
-url = "https://www.alphavantage.co/query"
-params = { "function": "TIME_SERIES_DAILY",
-    "symbol": "AAPL",
-    "apikey": api_key,}
-try:
-    response = requests.get(url, params=params, timeout=10)
-except requests.exceptions.RequestException as error:
-    print("Could not reach Alpha Vantage:", error)
-    raise SystemExit("Stopping: no connection.")
-data = response.json()
-if "Time Series (Daily)" not in data:
-    print("Request failed. Alpha Vantage said:", data)
-    raise SystemExit("Stopping: no price data received.")
-daily = data["Time Series (Daily)"]
-df = pd.DataFrame.from_dict(daily, orient="index")
-df = df.astype(float)
-df.index = pd.to_datetime(df.index)
-df = df.sort_index()
-prices = df[["4. close"]]
-prices = prices.rename(columns={"4. close": "Apple"})
-print(prices.head())
+tickers = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
+data = yf.download(tickers, period="5y")
+prices = data["Close"]
+names = {
+    "AAPL": "Apple",
+    "MSFT": "Microsoft",
+    "NVDA": "Nvidia",
+    "AMZN": "Amazon",
+    "GOOGL": "Alphabet",
+}
+prices = prices.rename(columns=names)
+prices = prices.dropna()
+prices.columns.name = None
+if len(prices) < 1000:
+    print("Only", len(prices), "complete rows downloaded.")
+    raise SystemExit("Stopping: download incomplete, file not saved.")
+prices.to_csv("data/prices.csv")
+check = pd.read_csv("data/prices.csv", index_col=0, parse_dates=True)
+print(check.head())
+print(check.shape)
