@@ -16,5 +16,6 @@ summary = pd.DataFrame({
 })
 print(summary.round(3))
 summary.to_csv("outputs/summary.csv")
-
+correlation = returns.corr()
+print(correlation.round(2))
 
