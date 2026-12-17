@@ -2,6 +2,9 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
+from chart_style import apply_style
+
+apply_style()
 annual_return = pd.read_csv("data/annual_returns.csv", index_col=0).iloc[:, 0]
 covariance = pd.read_csv("data/covariance.csv", index_col=0)
 risk_free_rate = 0.043
