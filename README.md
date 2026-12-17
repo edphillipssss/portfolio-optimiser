@@ -1,5 +1,7 @@
 # Portfolio Optimiser: Modern Portfolio Theory in Python
 
+(AI use disclamer at the bottom)
+
 A Python project that analyses five years of daily prices for five large technology stocks and uses Modern Portfolio Theory (Markowitz, 1952) to find the portfolios with the best trade-off between risk and return.
 
 ![Efficient frontier](outputs/efficient_frontier.png)
@@ -90,3 +92,14 @@ The price data is included in `data/prices.csv`, so the analysis can be reproduc
 ## Tools
 
 Python, Pandas, NumPy, Matplotlib, Requests, yfinance, Git.
+
+Use of AI
+
+I built this project in PyCharm as a learning exercise. All code is written by me other than aesthetic changes to graphs. I also used AI (claude, Anthrophic) to help troubleshoot occasional error messages.
+
+an IndentationError from a missing try: line in my API error handling
+Yahoo Finance blocking three of my five downloads, which silently saved an empty data file, and which I fixed by adding a check that stops the program before saving incomplete data
+a ModuleNotFoundError caused by a file name that didn't match my import
+chart markers not appearing because the marker symbol had been lost when copying code
+
+The README was drafted by AI from my completed code and results, then reviewed and edited by me.
