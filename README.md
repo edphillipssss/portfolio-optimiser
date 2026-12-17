@@ -43,6 +43,18 @@ A Python project that analyses five years of daily prices for five large technol
 
 ![Correlation heatmap](outputs/correlation_heatmap.png)
 
+Discussion
+
+Best performers. Nvidia returned 44.8% a year, turning 1 unit into 4.56. Its compound growth was closer to 35.5% a year, because large swings reduce compound growth (volatility drag).
+
+Riskiest stocks. Nvidia was also the riskiest, with 54% volatility and a 63.7% fall from its peak in 2022. Higher risk did not guarantee higher return: Amazon was riskier than Apple but earned less.
+
+Diversification. Correlations ranged from 0.45 to 0.62, so the stocks moved together, but not perfectly. The lowest-volatility portfolio (24.3%) was calmer than any single stock, and four of the five stocks sit below the efficient frontier. But in 2022 four of the five fell together, showing the limit of diversifying within one sector.
+
+Best risk-adjusted portfolio. 54% Nvidia and 35% Apple, the least correlated pair, gave a Sharpe ratio of 0.755. That is about the same as Nvidia alone (0.75), but with a third less volatility (36.8% against 54%).
+
+Next steps. Test whether the optimal weights hold up on data the optimiser has not seen, replace the random search with a formal optimiser, and add assets from other sectors.
+
 ## Limitations
 
 - **Past returns do not predict future returns.** The results describe 2021 to 2026, a period dominated by the AI boom. A different five years would give different optimal weights.
